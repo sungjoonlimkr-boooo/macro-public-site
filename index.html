@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MACRO &amp; MARKET BREADTH TERMINAL</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-base: #0b0f17;
+      --bg-surface: #111827;
+      --bg-elevated: #161f31;
+      --border-subtle: #1f2a3f;
+      --border-strong: #2d3c59;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-purple: #c084fc;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pretendard", "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 18px 36px;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-family: var(--font-mono);
+    }
+
+    .sync-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .range-btn {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .range-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .range-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Alert Banners */
+    .alerts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      border: 1px solid;
+    }
+
+    .alert-banner.warning {
+      background: rgba(245, 158, 11, 0.10);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .alert-banner.danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.40);
+      color: #fecdd3;
+    }
+
+    .alert-banner.info {
+      background: rgba(56, 189, 248, 0.10);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .alert-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 152px;
+    }
+
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-date {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .kpi-delta {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-pos { color: var(--accent-emerald); }
+    .delta-neg { color: var(--accent-rose); }
+    .delta-flat { color: var(--text-secondary); }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      line-height: 1.35;
+    }
+
+    .kpi-spark {
+      width: 100%;
+      height: 36px;
+      margin-top: auto;
+    }
+
+    /* Main 4-Panel Synchronized Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--bg-elevated);
+      color: var(--accent-blue);
+    }
+
+    .chart-box {
+      width: 100%;
+      height: 370px;
+    }
+
+    .empty-state-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 220px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    /* Collapsible Liquidity & Audit Drawer */
+    details.drawer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    details.drawer summary::-webkit-details-marker { display: none; }
+
+    details.drawer summary::after {
+      content: "펼치기 ▾";
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    details.drawer[open] summary::after {
+      content: "접기 ▴";
+    }
+
+    .drawer-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .liq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .liq-chart-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .liq-chart-box {
+      width: 100%;
+      height: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    table.audit-table th,
+    table.audit-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.audit-table th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      background: var(--bg-elevated);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+    }
+
+    .status-stale {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-amber);
+    }
+
+    /* Footer */
+    .footer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .regime-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .regime-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid;
+    }
+
+    .regime-CONSTRUCTIVE {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent-emerald);
+    }
+
+    .regime-CAUTION {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--accent-amber);
+    }
+
+    .regime-RISK_OFF_ALERT {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: var(--accent-rose);
+    }
+
+    .regime-NO_DATA {
+      background: rgba(100, 116, 139, 0.16);
+      border-color: rgba(100, 116, 139, 0.4);
+      color: var(--text-secondary);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .checks-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .check-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .check-chip.triggered {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+    }
+
+    /* Responsive Breakpoints (Tablet & Smartphone) */
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .liq-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 340px; }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 10px 10px 28px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-value { font-size: 19px; }
+      .chart-box { height: 310px; }
+    }
+
+    @media (max-width: 440px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <h1 class="brand-title">MACRO &amp; MARKET BREADTH TERMINAL</h1>
+          <div class="badges">
+            <span class="badge">CSV Archive</span>
+            <span class="badge">FRED</span>
+            <span class="badge">Google Sheet</span>
+            <span class="badge">Proxy</span>
+          </div>
+        </div>
+        <div class="sync-meta" id="sync-meta">Last Sync: Loading...</div>
+      </div>
+
+      <div class="controls-group" id="range-controls" role="group" aria-label="Timeframe Selector">
+        <button class="range-btn" data-range="1Y">1Y</button>
+        <button class="range-btn active" data-range="3Y">3Y</button>
+        <button class="range-btn" data-range="5Y">5Y</button>
+        <button class="range-btn" data-range="YTD">YTD</button>
+        <button class="range-btn" data-range="ALL">ALL</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Alerts Banner Stack -->
+    <section class="alerts-stack" id="alerts-stack" aria-live="polite"></section>
+
+    <!-- 5 KPI Cards -->
+    <section class="kpi-grid" id="kpi-grid">
+      <article class="kpi-card" id="kpi-us10y"></article>
+      <article class="kpi-card" id="kpi-hyoas"></article>
+      <article class="kpi-card" id="kpi-breadth"></article>
+      <article class="kpi-card" id="kpi-nethl"></article>
+      <article class="kpi-card" id="kpi-ratio"></article>
+    </section>
+
+    <!-- 4-Panel Synchronized ECharts -->
+    <section class="charts-grid" id="charts-grid">
+      <!-- Panel 1: US Treasury Rates + 10Y-2Y Spread -->
+      <article class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">1. US Treasury Yields &amp; 10Y-2Y Curve</div>
+            <div class="panel-subtitle">DGS10 · DGS2 · DGS30 (%) / Bottom: T10Y2Y Spread (%p)</div>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-rates"></div>
+      </article>
+
+      <!-- Panel 2: Credit Spreads (HY OAS, BBB OAS) + HYG/IEF -->
+      <article class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">2. Credit Spreads (HY / BBB OAS) &amp; HYG/IEF</div>
+            <div class="panel-subtitle">Reference Thresholds: 3.5% (Caution) · 5.5% (Stress)</div>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-credit"></div>
+      </article>
+
+      <!-- Panel 3: Market Breadth (S5TH/S5FI default, toggle NDTH/NDFI) -->
+      <article class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">3. Market Breadth (% Above Moving Average)</div>
+            <div class="panel-subtitle">Reference Thresholds: 30% (Oversold) · 80% (Overbought)</div>
+          </div>
+          <div class="toggle-group" id="breadth-toggle">
+            <button class="toggle-btn active" data-mode="SP500">S5TH / S5FI</button>
+            <button class="toggle-btn" data-mode="NDX">NDTH / NDFI</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-breadth"></div>
+      </article>
+
+      <!-- Panel 4: Net New Highs (HIGN-LOWN) + RSP/SPY (toggle QQQE/QQQ) -->
+      <article class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">4. Net New Highs (HIGN - LOWN) &amp; Equal-Weight Ratio</div>
+            <div class="panel-subtitle">Daily Exact-Date Net H-L Bars + 5D MA / Bottom: Relative Ratio</div>
+          </div>
+          <div class="toggle-group" id="ratio-toggle">
+            <button class="toggle-btn active" data-mode="RSP_SPY">RSP / SPY</button>
+            <button class="toggle-btn" data-mode="QQQE_QQQ">QQQE / QQQ</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-nethl"></div>
+      </article>
+    </section>
+
+    <!-- Collapsible Liquidity & Indicator Freshness Audit -->
+    <details class="drawer" id="liquidity-drawer">
+      <summary>유동성 · 실질금리 지표 및 지표별 기준일(as_of_date) / 출처 점검표</summary>
+      <div class="drawer-body">
+        <div class="liq-grid">
+          <div class="liq-chart-card">
+            <div class="panel-title" style="margin-bottom:4px;">Real Yield &amp; Breakeven Inflation (DFII10 · T10YIE)</div>
+            <div class="liq-chart-box" id="chart-real-yield"></div>
+          </div>
+          <div class="liq-chart-card">
+            <div class="panel-title" style="margin-bottom:4px;">Short-Term Funding (SOFR · IORB · SOFR-IORB)</div>
+            <div class="liq-chart-box" id="chart-funding"></div>
+          </div>
+          <div class="liq-chart-card" style="grid-column: 1 / -1;">
+            <div class="panel-title" style="margin-bottom:4px;">Fed Balance Sheet &amp; Liquidity Drains (WALCL · WTREGEN · RRPONTSYD)</div>
+            <div class="liq-chart-box" id="chart-fed-liq"></div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin-top:8px;">지표별 기준일(`as_of_date`) · 출처(`source`) 정합성 점검</div>
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th>Latest</th>
+                <th>1D Δ</th>
+                <th>as_of_date</th>
+                <th>Source</th>
+                <th>Obs Count</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Footer: Observation-Based Regime Summary & Archive Counts -->
+    <footer class="footer-card">
+      <div class="regime-row">
+        <span class="regime-pill regime-NO_DATA" id="regime-pill">NO_DATA</span>
+        <span id="regime-summary" style="color: var(--text-primary); font-size: 13px;">데이터를 불러오는 중입니다...</span>
+      </div>
+      <div class="checks-inline" id="regime-checks"></div>
+      <div class="footer-meta">
+        <span id="row-counts-text">Archive Rows — FRED: 0 | Breadth: 0 | Proxies: 0</span>
+        <span>Public Static Terminal · Observation-Only Analytics (No Synthetic Data)</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STATE = {
+        payload: null,
+        range: "3Y",
+        breadthMode: "SP500",
+        ratioMode: "RSP_SPY",
+        mainCharts: [],
+        sparkCharts: [],
+        liqCharts: [],
+      };
+
+      const COLORS = {
+        blue: "#38bdf8",
+        indigo: "#818cf8",
+        amber: "#f59e0b",
+        emerald: "#10b981",
+        rose: "#f43f5e",
+        purple: "#c084fc",
+        slate: "#94a3b8",
+        grid: "#1e293b",
+        axis: "#64748b",
+      };
+
+      function fmtNum(val, dec) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return "N/A";
+        return Number(val).toFixed(dec);
+      }
+
+      function fmtDelta(val, dec, suffix) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+        const n = Number(val);
+        const sign = n > 0 ? "+" : "";
+        return sign + n.toFixed(dec) + (suffix || "");
+      }
+
+      function deltaClass(val, invertGood) {
+        if (val === null || val === undefined || Number(val) === 0) return "delta-flat";
+        const pos = Number(val) > 0;
+        if (invertGood) return pos ? "delta-neg" : "delta-pos";
+        return pos ? "delta-pos" : "delta-neg";
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getCutoffDateStr(rangeKey, seriesObj) {
+        if (rangeKey === "ALL") return null;
+        let maxDateStr = null;
+        Object.values(seriesObj || {}).forEach((arr) => {
+          if (Array.isArray(arr) && arr.length > 0) {
+            const last = arr[arr.length - 1][0];
+            if (!maxDateStr || last > maxDateStr) maxDateStr = last;
+          }
+        });
+        if (!maxDateStr) return null;
+        const maxDt = new Date(maxDateStr + "T00:00:00Z");
+        if (rangeKey === "YTD") {
+          return maxDt.getUTCFullYear() + "-01-01";
+        }
+        const yearsMap = { "1Y": 1, "3Y": 3, "5Y": 5 };
+        const yrs = yearsMap[rangeKey] || 3;
+        const cut = new Date(maxDt.getTime());
+        cut.setUTCFullYear(cut.getUTCFullYear() - yrs);
+        return cut.toISOString().slice(0, 10);
+      }
+
+      function sliceSeries(arr, cutoff) {
+        if (!Array.isArray(arr) || arr.length === 0) return [];
+        if (!cutoff) return arr;
+        return arr.filter((pt) => pt && pt[0] >= cutoff);
+      }
+
+      function renderAlerts(payload) {
+        const stack = document.getElementById("alerts-stack");
+        stack.innerHTML = "";
+        const alerts = payload.alerts || {};
+        const items = [];
+
+        if (!payload.has_data) {
+          items.push({
+            cls: "info",
+            tag: "NO DATA",
+            msg: "적재된 실데이터가 아직 없습니다(has_data: false). 가짜 차트는 표시하지 않으며, 첫 수집 실행 후 자동 반영됩니다.",
+          });
+        }
+        if (alerts.breadth_error) {
+          items.push({
+            cls: "danger",
+            tag: "BREADTH ERROR",
+            msg: "시장 폭 시트 수집 오류(이전 데이터 유지): " + alerts.breadth_error,
+          });
+        }
+        if (alerts.breadth_is_stale && alerts.breadth_stale_days !== null && alerts.breadth_stale_days !== undefined) {
+          items.push({
+            cls: "warning",
+            tag: "BREADTH STALE",
+            msg: "시장 폭 데이터가 기준 거래일 대비 " + alerts.breadth_stale_days + "영업일 지연되었습니다.",
+          });
+        }
+        if (alerts.date_mismatch) {
+          items.push({
+            cls: "warning",
+            tag: "DATE MISMATCH",
+            msg: "자산군별 기준일 시차(채권/주식 휴장일 또는 FRED T+1 반영): " + (alerts.date_mismatch_detail || ""),
+          });
+        }
+        if (alerts.fred_error) {
+          items.push({
+            cls: "warning",
+            tag: "FRED WARN",
+            msg: "FRED 수집 경고(이전 아카이브 유지): " + alerts.fred_error,
+          });
+        }
+        if (alerts.proxies_error) {
+          items.push({
+            cls: "warning",
+            tag: "PROXY WARN",
+            msg: "프록시 ETF 수집 경고(이전 아카이브 유지): " + alerts.proxies_error,
+          });
+        }
+
+        items.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "alert-banner " + item.cls;
+          div.innerHTML =
+            '<span class="alert-tag">' + escapeHtml(item.tag) + "</span>" +
+            "<span>" + escapeHtml(item.msg) + "</span>";
+          stack.appendChild(div);
+        });
+      }
+
+      function renderSparkline(domEl, points, color) {
+        if (!domEl || !Array.isArray(points) || points.length < 2) return;
+        const chart = echarts.init(domEl);
+        STATE.sparkCharts.push(chart);
+        chart.setOption({
+          animation: false,
+          grid: { left: 2, right: 2, top: 4, bottom: 2 },
+          xAxis: { type: "category", show: false, data: points.map((p) => p[0]) },
+          yAxis: { type: "value", show: false, scale: true },
+          series: [
+            {
+              type: "line",
+              data: points.map((p) => p[1]),
+              showSymbol: false,
+              smooth: false,
+              lineStyle: { width: 1.8, color: color },
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: color + "44" },
+                  { offset: 1, color: color + "00" },
+                ]),
+              },
+            },
+          ],
+        });
+      }
+
+      function disposeList(list) {
+        list.forEach((c) => {
+          try { c.dispose(); } catch (_) {}
+        });
+        list.length = 0;
+      }
+
+      function renderKpis(payload) {
+        disposeList(STATE.sparkCharts);
+        const kpis = payload.kpis || {};
+
+        const cards = [
+          {
+            id: "kpi-us10y",
+            label: "US 10Y (DGS10)",
+            primary: kpis.us10y && kpis.us10y.primary,
+            unit: "%",
+            dec: 2,
+            invertDelta: false,
+            color: COLORS.blue,
+            subLines: () => {
+              const sec = kpis.us10y && kpis.us10y.secondary;
+              return [
+                "10Y-2Y: " + (sec && sec.latest !== null ? fmtDelta(sec.latest, 2, "%p") : "N/A"),
+              ];
+            },
+          },
+          {
+            id: "kpi-hyoas",
+            label: "HY OAS (BAMLH0A0HYM2)",
+            primary: kpis.hy_oas && kpis.hy_oas.primary,
+            unit: "%",
+            dec: 2,
+            invertDelta: true,
+            color: COLORS.rose,
+            subLines: () => {
+              const sec = kpis.hy_oas && kpis.hy_oas.secondary;
+              const pct = (kpis.hy_oas && kpis.hy_oas.percentiles) || {};
+              const l1 = "BBB OAS: " + (sec && sec.latest !== null ? fmtNum(sec.latest, 2) + "%" : "N/A");
+              const l2 =
+                "Pct Full(" + (pct.n_days || 0) + "d): " + (pct.pct_full !== null && pct.pct_full !== undefined ? pct.pct_full + "%" : "N/A") +
+                " · 3Y: " + (pct.pct_3y !== null && pct.pct_3y !== undefined ? pct.pct_3y + "%" : "N/A");
+              return [l1, l2];
+            },
+          },
+          {
+            id: "kpi-breadth",
+            label: "S&P 500 Breadth: S5TH (>200D)",
+            primary: kpis.sp500_breadth && kpis.sp500_breadth.primary,
+            unit: "%",
+            dec: 2,
+            invertDelta: false,
+            color: COLORS.emerald,
+            subLines: () => {
+              const sec = kpis.sp500_breadth && kpis.sp500_breadth.secondary;
+              return [
+                "S5FI (>50D): " + (sec && sec.latest !== null ? fmtNum(sec.latest, 2) + "%" : "N/A"),
+              ];
+            },
+          },
+          {
+            id: "kpi-nethl",
+            label: "Net New Highs (HIGN - LOWN)",
+            primary: kpis.net_new_highs && kpis.net_new_highs.primary,
+            unit: "",
+            dec: 0,
+            invertDelta: false,
+            color: COLORS.amber,
+            subLines: () => {
+              const nh = kpis.net_new_highs || {};
+              const ma5Txt = nh.ma5 !== null && nh.ma5 !== undefined ? fmtNum(nh.ma5, 1) : "N/A";
+              const vsTxt = nh.vs_5d_ma !== null && nh.vs_5d_ma !== undefined ? fmtDelta(nh.vs_5d_ma, 1, "") : "N/A";
+              return ["5D MA: " + ma5Txt + " (vs MA: " + vsTxt + ")"];
+            },
+          },
+          {
+            id: "kpi-ratio",
+            label: "Equal-Weight: RSP / SPY",
+            primary: kpis.equal_weight && kpis.equal_weight.primary,
+            unit: "",
+            dec: 4,
+            invertDelta: false,
+            color: COLORS.purple,
+            subLines: () => {
+              const sec = kpis.equal_weight && kpis.equal_weight.secondary;
+              return [
+                "HYG / IEF: " + (sec && sec.latest !== null ? fmtNum(sec.latest, 4) : "N/A"),
+              ];
+            },
+          },
+        ];
+
+        cards.forEach((cfg) => {
+          const el = document.getElementById(cfg.id);
+          const p = cfg.primary || {};
+          const valText = p.latest !== null && p.latest !== undefined ? fmtNum(p.latest, cfg.dec) + cfg.unit : "N/A";
+          const dText = fmtDelta(p.delta, cfg.dec, cfg.unit === "%" ? "%p" : "");
+          const dCls = deltaClass(p.delta, cfg.invertDelta);
+          const dateText = p.as_of_date ? p.as_of_date : "—";
+          const subs = cfg.subLines().map((s) => '<div class="kpi-sub">' + escapeHtml(s) + "</div>").join("");
+
+          el.innerHTML =
+            '<div class="kpi-head">' +
+              '<span class="kpi-label">' + escapeHtml(cfg.label) + "</span>" +
+              '<span class="kpi-date">' + escapeHtml(dateText) + "</span>" +
+            "</div>" +
+            '<div class="kpi-value-row">' +
+              '<span class="kpi-value">' + escapeHtml(valText) + "</span>" +
+              '<span class="kpi-delta ' + dCls + '">' + escapeHtml(dText) + "</span>" +
+            "</div>" +
+            subs +
+            '<div class="kpi-spark"></div>';
+
+          if (payload.has_data && Array.isArray(p.sparkline) && p.sparkline.length >= 2) {
+            renderSparkline(el.querySelector(".kpi-spark"), p.sparkline, cfg.color);
+          }
+        });
+      }
+
+      function baseTooltip() {
+        return {
+          trigger: "axis",
+          backgroundColor: "#0f172a",
+          borderColor: "#334155",
+          borderWidth: 1,
+          textStyle: { color: "#f1f5f9", fontSize: 12, fontFamily: "ui-monospace, monospace" },
+          axisPointer: {
+            type: "cross",
+            lineStyle: { color: "#475569", type: "dashed" },
+            crossStyle: { color: "#475569" },
+            label: { backgroundColor: "#1e293b", color: "#f8fafc" },
+          },
+        };
+      }
+
+      function setEmptyPanel(domId, text) {
+        const el = document.getElementById(domId);
+        if (!el) return;
+        el.innerHTML = '<div class="empty-state-box">' + escapeHtml(text) + "</div>";
+      }
+
+      function renderMainCharts(payload) {
+        disposeList(STATE.mainCharts);
+
+        const ids = ["chart-rates", "chart-credit", "chart-breadth", "chart-nethl"];
+        if (!payload.has_data) {
+          ids.forEach((id) => setEmptyPanel(id, "실제 수집 데이터가 아직 없습니다 (가짜 차트 미표시)."));
+          return;
+        }
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = "";
+        });
+
+        const s = payload.series || {};
+        const cutoff = getCutoffDateStr(STATE.range, s);
+
+        // 1. Rates + 10Y-2Y Spread (split positive/negative area around 0)
+        const cRates = echarts.init(document.getElementById("chart-rates"));
+        const t10y2y = sliceSeries(s.T10Y2Y, cutoff);
+        const spreadPos = t10y2y.map(([d, v]) => [d, v >= 0 ? v : 0]);
+        const spreadNeg = t10y2y.map(([d, v]) => [d, v < 0 ? v : 0]);
+        cRates.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          axisPointer: { link: [{ xAxisIndex: "all" }] },
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: [
+            { left: 48, right: 16, top: 34, height: "47%" },
+            { left: 48, right: 16, top: "66%", height: "24%" },
+          ],
+          xAxis: [
+            { type: "time", gridIndex: 0, axisLabel: { show: false }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+            { type: "time", gridIndex: 1, axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+          ],
+          yAxis: [
+            { type: "value", gridIndex: 0, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}%" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+            { type: "value", gridIndex: 1, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+          ],
+          series: [
+            { name: "DGS10", type: "line", xAxisIndex: 0, yAxisIndex: 0, showSymbol: false, lineStyle: { width: 2, color: COLORS.blue }, itemStyle: { color: COLORS.blue }, data: sliceSeries(s.DGS10, cutoff) },
+            { name: "DGS2", type: "line", xAxisIndex: 0, yAxisIndex: 0, showSymbol: false, lineStyle: { width: 1.6, color: COLORS.amber }, itemStyle: { color: COLORS.amber }, data: sliceSeries(s.DGS2, cutoff) },
+            { name: "DGS30", type: "line", xAxisIndex: 0, yAxisIndex: 0, showSymbol: false, lineStyle: { width: 1.4, color: COLORS.purple, type: "dashed" }, itemStyle: { color: COLORS.purple }, data: sliceSeries(s.DGS30, cutoff) },
+            {
+              name: "10Y-2Y (+)",
+              type: "line",
+              xAxisIndex: 1,
+              yAxisIndex: 1,
+              showSymbol: false,
+              silent: true,
+              lineStyle: { width: 0 },
+              areaStyle: { color: "rgba(16, 185, 129, 0.30)" },
+              data: spreadPos,
+              tooltip: { show: false },
+            },
+            {
+              name: "10Y-2Y (-)",
+              type: "line",
+              xAxisIndex: 1,
+              yAxisIndex: 1,
+              showSymbol: false,
+              silent: true,
+              lineStyle: { width: 0 },
+              areaStyle: { color: "rgba(244, 63, 94, 0.35)" },
+              data: spreadNeg,
+              tooltip: { show: false },
+            },
+            {
+              name: "10Y-2Y",
+              type: "line",
+              xAxisIndex: 1,
+              yAxisIndex: 1,
+              showSymbol: false,
+              lineStyle: { width: 1.5, color: "#e2e8f0" },
+              itemStyle: { color: "#e2e8f0" },
+              markLine: { silent: true, symbol: "none", lineStyle: { color: "#64748b", type: "dashed" }, label: { show: false }, data: [{ yAxis: 0 }] },
+              data: t10y2y,
+            },
+          ],
+        });
+
+        // 2. Credit OAS (HY + BBB with 3.5%, 5.5% lines) + HYG/IEF
+        const cCredit = echarts.init(document.getElementById("chart-credit"));
+        cCredit.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          axisPointer: { link: [{ xAxisIndex: "all" }] },
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: [
+            { left: 48, right: 16, top: 34, height: "47%" },
+            { left: 48, right: 16, top: "66%", height: "24%" },
+          ],
+          xAxis: [
+            { type: "time", gridIndex: 0, axisLabel: { show: false }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+            { type: "time", gridIndex: 1, axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+          ],
+          yAxis: [
+            { type: "value", gridIndex: 0, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}%" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+            { type: "value", gridIndex: 1, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10 }, splitLine: { lineStyle: { color: COLORS.grid } } },
+          ],
+          series: [
+            {
+              name: "HY OAS",
+              type: "line",
+              xAxisIndex: 0,
+              yAxisIndex: 0,
+              showSymbol: false,
+              lineStyle: { width: 2, color: COLORS.rose },
+              itemStyle: { color: COLORS.rose },
+              markLine: {
+                silent: true,
+                symbol: "none",
+                label: { color: COLORS.slate, fontSize: 10, position: "insideEndTop" },
+                data: [
+                  { yAxis: 3.5, lineStyle: { color: COLORS.amber, type: "dashed" }, name: "3.5%" },
+                  { yAxis: 5.5, lineStyle: { color: COLORS.rose, type: "dashed" }, name: "5.5%" },
+                ],
+              },
+              data: sliceSeries(s.BAMLH0A0HYM2, cutoff),
+            },
+            {
+              name: "BBB OAS",
+              type: "line",
+              xAxisIndex: 0,
+              yAxisIndex: 0,
+              showSymbol: false,
+              lineStyle: { width: 1.6, color: COLORS.amber },
+              itemStyle: { color: COLORS.amber },
+              data: sliceSeries(s.BAMLC0A4CBBB, cutoff),
+            },
+            {
+              name: "HYG/IEF",
+              type: "line",
+              xAxisIndex: 1,
+              yAxisIndex: 1,
+              showSymbol: false,
+              lineStyle: { width: 1.8, color: COLORS.emerald },
+              itemStyle: { color: COLORS.emerald },
+              data: sliceSeries(s.HYG_IEF, cutoff),
+            },
+          ],
+        });
+
+        // 3. Breadth (S5TH/S5FI or NDTH/NDFI, 30%/80% dashed lines)
+        const cBreadth = echarts.init(document.getElementById("chart-breadth"));
+        const isNdx = STATE.breadthMode === "NDX";
+        const bKey1 = isNdx ? "NDTH" : "S5TH";
+        const bKey2 = isNdx ? "NDFI" : "S5FI";
+        cBreadth.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: { left: 48, right: 16, top: 34, bottom: 28 },
+          xAxis: { type: "time", axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+          yAxis: { type: "value", min: 0, max: 100, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}%" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+          series: [
+            {
+              name: bKey1 + " (>200D)",
+              type: "line",
+              showSymbol: false,
+              lineStyle: { width: 2, color: COLORS.emerald },
+              itemStyle: { color: COLORS.emerald },
+              markLine: {
+                silent: true,
+                symbol: "none",
+                label: { color: COLORS.slate, fontSize: 10, position: "insideEndTop" },
+                data: [
+                  { yAxis: 30, lineStyle: { color: COLORS.rose, type: "dashed" }, name: "30%" },
+                  { yAxis: 80, lineStyle: { color: COLORS.amber, type: "dashed" }, name: "80%" },
+                ],
+              },
+              data: sliceSeries(s[bKey1], cutoff),
+            },
+            {
+              name: bKey2 + " (>50D)",
+              type: "line",
+              showSymbol: false,
+              lineStyle: { width: 1.6, color: COLORS.blue },
+              itemStyle: { color: COLORS.blue },
+              data: sliceSeries(s[bKey2], cutoff),
+            },
+          ],
+        });
+
+        // 4. Net New Highs (HIGN - LOWN) bars + 5D MA + RSP/SPY (or QQQE/QQQ)
+        const cNetHL = echarts.init(document.getElementById("chart-nethl"));
+        const netHlData = sliceSeries(s.NET_HL, cutoff).map(([d, v]) => ({
+          value: [d, v],
+          itemStyle: { color: v >= 0 ? COLORS.emerald : COLORS.rose },
+        }));
+        const ratioKey = STATE.ratioMode === "QQQE_QQQ" ? "QQQE_QQQ" : "RSP_SPY";
+        const ratioLabel = ratioKey === "QQQE_QQQ" ? "QQQE/QQQ" : "RSP/SPY";
+
+        cNetHL.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          axisPointer: { link: [{ xAxisIndex: "all" }] },
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: [
+            { left: 48, right: 16, top: 34, height: "47%" },
+            { left: 48, right: 16, top: "66%", height: "24%" },
+          ],
+          xAxis: [
+            { type: "time", gridIndex: 0, axisLabel: { show: false }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+            { type: "time", gridIndex: 1, axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } }, splitLine: { show: false } },
+          ],
+          yAxis: [
+            { type: "value", gridIndex: 0, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10 }, splitLine: { lineStyle: { color: COLORS.grid } } },
+            { type: "value", gridIndex: 1, scale: true, axisLabel: { color: COLORS.axis, fontSize: 10 }, splitLine: { lineStyle: { color: COLORS.grid } } },
+          ],
+          series: [
+            {
+              name: "HIGN - LOWN",
+              type: "bar",
+              xAxisIndex: 0,
+              yAxisIndex: 0,
+              barMaxWidth: 8,
+              data: netHlData,
+            },
+            {
+              name: "5D MA",
+              type: "line",
+              xAxisIndex: 0,
+              yAxisIndex: 0,
+              showSymbol: false,
+              lineStyle: { width: 1.5, color: COLORS.amber },
+              itemStyle: { color: COLORS.amber },
+              data: sliceSeries(s.NET_HL_5D_MA, cutoff),
+            },
+            {
+              name: ratioLabel,
+              type: "line",
+              xAxisIndex: 1,
+              yAxisIndex: 1,
+              showSymbol: false,
+              lineStyle: { width: 1.8, color: COLORS.purple },
+              itemStyle: { color: COLORS.purple },
+              data: sliceSeries(s[ratioKey], cutoff),
+            },
+          ],
+        });
+
+        STATE.mainCharts.push(cRates, cCredit, cBreadth, cNetHL);
+        echarts.connect(STATE.mainCharts);
+      }
+
+      function renderLiquidityCharts(payload) {
+        const drawer = document.getElementById("liquidity-drawer");
+        if (!drawer || !drawer.open) return;
+        disposeList(STATE.liqCharts);
+
+        const ids = ["chart-real-yield", "chart-funding", "chart-fed-liq"];
+        if (!payload.has_data) {
+          ids.forEach((id) => setEmptyPanel(id, "실제 수집 데이터가 없습니다."));
+          return;
+        }
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = "";
+        });
+
+        const s = payload.series || {};
+        const cutoff = getCutoffDateStr(STATE.range, s);
+
+        const cReal = echarts.init(document.getElementById("chart-real-yield"));
+        cReal.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: { left: 46, right: 16, top: 30, bottom: 24 },
+          xAxis: { type: "time", axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } } },
+          yAxis: { type: "value", scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}%" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+          series: [
+            { name: "DFII10 (Real)", type: "line", showSymbol: false, lineStyle: { width: 2, color: COLORS.blue }, itemStyle: { color: COLORS.blue }, data: sliceSeries(s.DFII10, cutoff) },
+            { name: "T10YIE (BEI)", type: "line", showSymbol: false, lineStyle: { width: 1.7, color: COLORS.amber }, itemStyle: { color: COLORS.amber }, data: sliceSeries(s.T10YIE, cutoff) },
+          ],
+        });
+
+        const cFund = echarts.init(document.getElementById("chart-funding"));
+        cFund.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: { left: 46, right: 48, top: 30, bottom: 24 },
+          xAxis: { type: "time", axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } } },
+          yAxis: [
+            { type: "value", scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}%" }, splitLine: { lineStyle: { color: COLORS.grid } } },
+            { type: "value", scale: true, axisLabel: { color: COLORS.axis, fontSize: 10, formatter: "{value}" }, splitLine: { show: false } },
+          ],
+          series: [
+            { name: "SOFR", type: "line", yAxisIndex: 0, showSymbol: false, lineStyle: { width: 1.8, color: COLORS.emerald }, itemStyle: { color: COLORS.emerald }, data: sliceSeries(s.SOFR, cutoff) },
+            { name: "IORB", type: "line", yAxisIndex: 0, showSymbol: false, lineStyle: { width: 1.5, color: COLORS.indigo, type: "dashed" }, itemStyle: { color: COLORS.indigo }, data: sliceSeries(s.IORB, cutoff) },
+            { name: "SOFR-IORB (%p)", type: "bar", yAxisIndex: 1, barMaxWidth: 6, itemStyle: { color: "rgba(244, 63, 94, 0.65)" }, data: sliceSeries(s.SOFR_IORB, cutoff) },
+          ],
+        });
+
+        const cFed = echarts.init(document.getElementById("chart-fed-liq"));
+        cFed.setOption({
+          animation: false,
+          tooltip: baseTooltip(),
+          legend: { top: 0, textStyle: { color: COLORS.slate, fontSize: 11 } },
+          grid: { left: 66, right: 60, top: 30, bottom: 24 },
+          xAxis: { type: "time", axisLabel: { color: COLORS.axis, fontSize: 10 }, axisLine: { lineStyle: { color: COLORS.grid } } },
+          yAxis: [
+            { type: "value", name: "$M", scale: true, axisLabel: { color: COLORS.axis, fontSize: 10 }, splitLine: { lineStyle: { color: COLORS.grid } } },
+            { type: "value", name: "$B (RRP)", scale: true, axisLabel: { color: COLORS.axis, fontSize: 10 }, splitLine: { show: false } },
+          ],
+          series: [
+            { name: "WALCL ($M)", type: "line", yAxisIndex: 0, showSymbol: false, lineStyle: { width: 2, color: COLORS.blue }, itemStyle: { color: COLORS.blue }, data: sliceSeries(s.WALCL, cutoff) },
+            { name: "WTREGEN ($M)", type: "line", yAxisIndex: 0, showSymbol: false, lineStyle: { width: 1.7, color: COLORS.amber }, itemStyle: { color: COLORS.amber }, data: sliceSeries(s.WTREGEN, cutoff) },
+            { name: "RRPONTSYD ($B)", type: "line", yAxisIndex: 1, showSymbol: false, lineStyle: { width: 1.7, color: COLORS.purple }, itemStyle: { color: COLORS.purple }, data: sliceSeries(s.RRPONTSYD, cutoff) },
+          ],
+        });
+
+        STATE.liqCharts.push(cReal, cFund, cFed);
+      }
+
+      function renderAuditTable(payload) {
+        const tbody = document.getElementById("audit-tbody");
+        tbody.innerHTML = "";
+        const inds = (payload.metadata && payload.metadata.indicators) || {};
+        const keys = Object.keys(inds);
+        if (keys.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="color: var(--text-muted); text-align:center;">수집된 지표가 없습니다.</td></tr>';
+          return;
+        }
+        keys.forEach((k) => {
+          const item = inds[k];
+          const tr = document.createElement("tr");
+          const statusCls = item.is_stale ? "status-stale" : "status-ok";
+          const statusTxt = item.is_stale ? "STALE (" + (item.stale_bdays ?? "?") + "bd)" : "FRESH";
+          tr.innerHTML =
+            "<td>" + escapeHtml(k) + "</td>" +
+            "<td>" + escapeHtml(item.latest !== null && item.latest !== undefined ? String(item.latest) : "N/A") + "</td>" +
+            "<td>" + escapeHtml(item.delta !== null && item.delta !== undefined ? (item.delta > 0 ? "+" : "") + String(item.delta) : "—") + "</td>" +
+            "<td>" + escapeHtml(item.as_of_date || "—") + "</td>" +
+            "<td>" + escapeHtml(item.source || "—") + "</td>" +
+            "<td>" + escapeHtml(String(item.n_obs || 0)) + "</td>" +
+            '<td><span class="status-pill ' + statusCls + '">' + escapeHtml(statusTxt) + "</span></td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderFooter(payload) {
+        const regime = payload.regime || {};
+        const label = regime.label || "NO_DATA";
+        const pill = document.getElementById("regime-pill");
+        pill.textContent = label;
+        pill.className = "regime-pill regime-" + label;
+
+        document.getElementById("regime-summary").textContent = regime.summary || "";
+
+        const checksEl = document.getElementById("regime-checks");
+        checksEl.innerHTML = "";
+        const checks = (regime.co_deterioration && regime.co_deterioration.checks) || [];
+        checks.forEach((c) => {
+          const chip = document.createElement("span");
+          chip.className = "check-chip" + (c.triggered ? " triggered" : "");
+          chip.textContent = (c.triggered ? "[!] " : "[OK] ") + c.label;
+          chip.title = c.detail || "";
+          checksEl.appendChild(chip);
+        });
+
+        const rc = (payload.metadata && payload.metadata.row_counts) || {};
+        document.getElementById("row-counts-text").textContent =
+          "Archive Rows — FRED: " + (rc.fred || 0) +
+          " | Breadth: " + (rc.breadth || 0) +
+          " | Proxies: " + (rc.proxies || 0);
+      }
+
+      function renderAll() {
+        if (!STATE.payload) return;
+        const p = STATE.payload;
+        const syncEl = document.getElementById("sync-meta");
+        if (p.generated_at_utc) {
+          syncEl.textContent = "Last Sync: " + p.generated_at_utc + " (" + (p.generated_at_kst || "") + ")";
+        } else {
+          syncEl.textContent = "Last Sync: Not Yet Built";
+        }
+        renderAlerts(p);
+        renderKpis(p);
+        renderMainCharts(p);
+        renderAuditTable(p);
+        renderLiquidityCharts(p);
+        renderFooter(p);
+      }
+
+      function bindControls() {
+        document.querySelectorAll("#range-controls .range-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#range-controls .range-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            STATE.range = btn.getAttribute("data-range") || "3Y";
+            renderMainCharts(STATE.payload);
+            renderLiquidityCharts(STATE.payload);
+          });
+        });
+
+        document.querySelectorAll("#breadth-toggle .toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#breadth-toggle .toggle-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            STATE.breadthMode = btn.getAttribute("data-mode") || "SP500";
+            renderMainCharts(STATE.payload);
+          });
+        });
+
+        document.querySelectorAll("#ratio-toggle .toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#ratio-toggle .toggle-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            STATE.ratioMode = btn.getAttribute("data-mode") || "RSP_SPY";
+            renderMainCharts(STATE.payload);
+          });
+        });
+
+        const drawer = document.getElementById("liquidity-drawer");
+        if (drawer) {
+          drawer.addEventListener("toggle", () => {
+            if (drawer.open && STATE.payload) {
+              renderLiquidityCharts(STATE.payload);
+            }
+          });
+        }
+
+        window.addEventListener("resize", () => {
+          STATE.mainCharts.forEach((c) => c.resize());
+          STATE.sparkCharts.forEach((c) => c.resize());
+          STATE.liqCharts.forEach((c) => c.resize());
+        });
+      }
+
+      async function boot() {
+        bindControls();
+        try {
+          const resp = await fetch("./data/dashboard.json?v=" + Date.now(), { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          STATE.payload = await resp.json();
+          renderAll();
+        } catch (err) {
+          STATE.payload = {
+            has_data: false,
+            generated_at_utc: null,
+            generated_at_kst: null,
+            alerts: {
+              breadth_error: "dashboard.json 로드 실패: " + (err && err.message ? err.message : String(err)),
+            },
+            kpis: {},
+            series: {},
+            metadata: { indicators: {}, row_counts: { fred: 0, breadth: 0, proxies: 0 } },
+            regime: { label: "NO_DATA", summary: "dashboard.json을 불러올 수 없습니다." },
+          };
+          renderAll();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
