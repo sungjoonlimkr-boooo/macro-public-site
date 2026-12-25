@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
   "has_data": true,
-  "generated_at_utc": "2026-12-24T20:48:25Z",
-  "generated_at_kst": "2026-12-25 05:48:25 KST",
+  "generated_at_utc": "2026-12-25T02:48:46Z",
+  "generated_at_kst": "2026-12-25 11:48:46 KST",
   "alerts": {
     "breadth_error": null,
     "breadth_stale_days": 1,
     "breadth_is_stale": false,
     "date_mismatch": true,
-    "date_mismatch_detail": "FRED(채권/신용): 2026-12-23 / Breadth(시트): 2026-12-23 / Proxy(ETF): 2026-12-24",
+    "date_mismatch_detail": "FRED(채권/신용): 2026-12-24 / Breadth(시트): 2026-12-23 / Proxy(ETF): 2026-12-24",
     "fred_error": null,
     "proxies_error": null,
     "notes": []
@@ -149,20 +149,16 @@
         ]
       },
       "secondary": {
-        "as_of_date": "2026-12-23",
-        "latest": 0.17,
+        "as_of_date": "2026-12-24",
+        "latest": 0.19,
         "prev": 0.17,
-        "delta": 0.0,
-        "delta_pct": 0.0,
+        "delta": 0.02,
+        "delta_pct": 11.76,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6747,
+        "stale_bdays": 0,
+        "n_obs": 6748,
         "sparkline": [
-          [
-            "2026-11-10",
-            0.25
-          ],
           [
             "2026-11-12",
             0.24
@@ -278,6 +274,10 @@
           [
             "2026-12-23",
             0.17
+          ],
+          [
+            "2026-12-24",
+            0.19
           ]
         ]
       }
@@ -108964,6 +108964,10 @@
       [
         "2026-12-23",
         0.17
+      ],
+      [
+        "2026-12-24",
+        0.19
       ]
     ],
     "T10Y3M": [
@@ -135954,6 +135958,10 @@
       [
         "2026-12-23",
         0.57
+      ],
+      [
+        "2026-12-24",
+        0.58
       ]
     ],
     "DFII10": [
@@ -183937,6 +183945,10 @@
       ],
       [
         "2026-12-23",
+        2.17
+      ],
+      [
+        "2026-12-24",
         2.17
       ]
     ],
@@ -251195,26 +251207,26 @@
         "n_obs": 6746
       },
       "T10Y2Y": {
-        "as_of_date": "2026-12-23",
-        "latest": 0.17,
+        "as_of_date": "2026-12-24",
+        "latest": 0.19,
         "prev": 0.17,
-        "delta": 0.0,
-        "delta_pct": 0.0,
+        "delta": 0.02,
+        "delta_pct": 11.76,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6747
+        "stale_bdays": 0,
+        "n_obs": 6748
       },
       "T10Y3M": {
-        "as_of_date": "2026-12-23",
-        "latest": 0.57,
+        "as_of_date": "2026-12-24",
+        "latest": 0.58,
         "prev": 0.57,
-        "delta": 0.0,
-        "delta_pct": 0.0,
+        "delta": 0.01,
+        "delta_pct": 1.75,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6747
+        "stale_bdays": 0,
+        "n_obs": 6748
       },
       "DFII10": {
         "as_of_date": "2026-12-22",
@@ -251228,15 +251240,15 @@
         "n_obs": 5997
       },
       "T10YIE": {
-        "as_of_date": "2026-12-23",
+        "as_of_date": "2026-12-24",
         "latest": 2.17,
-        "prev": 2.16,
-        "delta": 0.01,
-        "delta_pct": 0.46,
+        "prev": 2.17,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 5998
+        "stale_bdays": 0,
+        "n_obs": 5999
       },
       "SOFR": {
         "as_of_date": "2026-12-23",
@@ -251515,7 +251527,7 @@
       }
     },
     "row_counts": {
-      "fred": 57358,
+      "fred": 57361,
       "breadth": 36,
       "proxies": 7536
     },
@@ -251531,7 +251543,7 @@
     "label": "CONSTRUCTIVE",
     "summary": "관측 조건상 신용 스프레드 안정 및 브레스·유동성 특이 스트레스 미발생 — 정상 추세 추종 환경.",
     "signals": [
-      "장단기 금리차 정상 (10Y-2Y: +0.17%p)",
+      "장단기 금리차 정상 (10Y-2Y: +0.19%p)",
       "HY OAS 경계 구간 (3.55%, 3.5~5.5%)",
       "S&P 500 중장기 브레스 중립 (S5TH 52.7%)",
       "단기자금 스프레드 안정 (SOFR-IORB: +4.0bp)"
