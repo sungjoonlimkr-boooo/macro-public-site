@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
   "has_data": true,
-  "generated_at_utc": "2026-12-29T04:28:54Z",
-  "generated_at_kst": "2026-12-29 13:28:54 KST",
+  "generated_at_utc": "2026-12-29T21:54:46Z",
+  "generated_at_kst": "2026-12-30 06:54:46 KST",
   "alerts": {
     "breadth_error": null,
     "breadth_stale_days": 0,
     "breadth_is_stale": false,
-    "date_mismatch": false,
-    "date_mismatch_detail": null,
+    "date_mismatch": true,
+    "date_mismatch_detail": "FRED(채권/신용): 2026-12-28 / Breadth(시트): 2026-12-29 / Proxy(ETF): 2026-12-29",
     "fred_error": null,
     "proxies_error": null,
     "notes": []
@@ -16,20 +16,16 @@
   "kpis": {
     "us10y": {
       "primary": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 5.04,
-        "prev": 5.03,
-        "delta": 0.01,
-        "delta_pct": 0.2,
+        "prev": 5.04,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 6748,
+        "stale_bdays": 1,
+        "n_obs": 6749,
         "sparkline": [
-          [
-            "2026-11-12",
-            5.1
-          ],
           [
             "2026-11-13",
             5.15
@@ -145,6 +141,10 @@
           [
             "2026-12-24",
             5.04
+          ],
+          [
+            "2026-12-28",
+            5.04
           ]
         ]
       },
@@ -156,7 +156,7 @@
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 0,
+        "stale_bdays": 1,
         "n_obs": 6749,
         "sparkline": [
           [
@@ -284,20 +284,16 @@
     },
     "hy_oas": {
       "primary": {
-        "as_of_date": "2026-12-24",
-        "latest": 3.53,
-        "prev": 3.55,
-        "delta": -0.02,
-        "delta_pct": -0.56,
+        "as_of_date": "2026-12-28",
+        "latest": 3.52,
+        "prev": 3.53,
+        "delta": -0.01,
+        "delta_pct": -0.28,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 787,
+        "stale_bdays": 1,
+        "n_obs": 788,
         "sparkline": [
-          [
-            "2026-11-13",
-            3.23
-          ],
           [
             "2026-11-16",
             3.34
@@ -413,24 +409,24 @@
           [
             "2026-12-24",
             3.53
+          ],
+          [
+            "2026-12-28",
+            3.52
           ]
         ]
       },
       "secondary": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 1.21,
         "prev": 1.21,
         "delta": 0.0,
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 787,
+        "stale_bdays": 1,
+        "n_obs": 788,
         "sparkline": [
-          [
-            "2026-11-13",
-            1.11
-          ],
           [
             "2026-11-16",
             1.12
@@ -546,28 +542,32 @@
           [
             "2026-12-24",
             1.21
+          ],
+          [
+            "2026-12-28",
+            1.21
           ]
         ]
       },
       "percentiles": {
-        "pct_full": 91.6,
+        "pct_full": 91.4,
         "start_date": "2023-12-26",
-        "n_days": 787,
-        "pct_3y": 93.3,
+        "n_days": 788,
+        "pct_3y": 93.0,
         "n_days_3y": 756
       }
     },
     "sp500_breadth": {
       "primary": {
-        "as_of_date": "2026-12-28",
-        "latest": 58.25,
-        "prev": 52.68,
-        "delta": 5.57,
-        "delta_pct": 10.57,
+        "as_of_date": "2026-12-29",
+        "latest": 58.44,
+        "prev": 58.25,
+        "delta": 0.19,
+        "delta_pct": 0.33,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7,
+        "n_obs": 8,
         "sparkline": [
           [
             "2026-12-16",
@@ -596,19 +596,23 @@
           [
             "2026-12-28",
             58.25
+          ],
+          [
+            "2026-12-29",
+            58.44
           ]
         ]
       },
       "secondary": {
-        "as_of_date": "2026-12-28",
-        "latest": 52.28,
-        "prev": 40.15,
-        "delta": 12.13,
-        "delta_pct": 30.21,
+        "as_of_date": "2026-12-29",
+        "latest": 51.68,
+        "prev": 52.28,
+        "delta": -0.6,
+        "delta_pct": -1.15,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7,
+        "n_obs": 8,
         "sparkline": [
           [
             "2026-12-16",
@@ -637,21 +641,25 @@
           [
             "2026-12-28",
             52.28
+          ],
+          [
+            "2026-12-29",
+            51.68
           ]
         ]
       }
     },
     "net_new_highs": {
       "primary": {
-        "as_of_date": "2026-12-28",
-        "latest": 29.0,
-        "prev": -9.0,
-        "delta": 38.0,
-        "delta_pct": 422.22,
+        "as_of_date": "2026-12-29",
+        "latest": 7.0,
+        "prev": 29.0,
+        "delta": -22.0,
+        "delta_pct": -75.86,
         "source": "derived(HIGN-LOWN)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7,
+        "n_obs": 8,
         "sparkline": [
           [
             "2026-12-16",
@@ -680,21 +688,25 @@
           [
             "2026-12-28",
             29.0
+          ],
+          [
+            "2026-12-29",
+            7.0
           ]
         ]
       },
-      "ma5": -9.4,
-      "vs_5d_ma": 38.4,
+      "ma5": 2.0,
+      "vs_5d_ma": 5.0,
       "hign": {
-        "as_of_date": "2026-12-28",
-        "latest": 32.0,
-        "prev": 19.0,
-        "delta": 13.0,
-        "delta_pct": 68.42,
+        "as_of_date": "2026-12-29",
+        "latest": 18.0,
+        "prev": 32.0,
+        "delta": -14.0,
+        "delta_pct": -43.75,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7,
+        "n_obs": 8,
         "sparkline": [
           [
             "2026-12-16",
@@ -723,19 +735,23 @@
           [
             "2026-12-28",
             32.0
+          ],
+          [
+            "2026-12-29",
+            18.0
           ]
         ]
       },
       "lown": {
-        "as_of_date": "2026-12-28",
-        "latest": 3.0,
-        "prev": 28.0,
-        "delta": -25.0,
-        "delta_pct": -89.29,
+        "as_of_date": "2026-12-29",
+        "latest": 11.0,
+        "prev": 3.0,
+        "delta": 8.0,
+        "delta_pct": 266.67,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7,
+        "n_obs": 8,
         "sparkline": [
           [
             "2026-12-16",
@@ -764,26 +780,26 @@
           [
             "2026-12-28",
             3.0
+          ],
+          [
+            "2026-12-29",
+            11.0
           ]
         ]
       }
     },
     "equal_weight": {
       "primary": {
-        "as_of_date": "2026-12-28",
-        "latest": 0.2948,
-        "prev": 0.2943,
+        "as_of_date": "2026-12-29",
+        "latest": 0.2952,
+        "prev": 0.2948,
         "delta": 0.0005,
         "delta_pct": 0.16,
         "source": "derived(RSP/SPY)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257,
+        "n_obs": 1258,
         "sparkline": [
-          [
-            "2026-11-13",
-            0.293
-          ],
           [
             "2026-11-16",
             0.2957
@@ -899,24 +915,24 @@
           [
             "2026-12-28",
             0.2948
+          ],
+          [
+            "2026-12-29",
+            0.2952
           ]
         ]
       },
       "secondary": {
-        "as_of_date": "2026-12-28",
-        "latest": 0.8409,
-        "prev": 0.8417,
-        "delta": -0.0008,
-        "delta_pct": -0.09,
+        "as_of_date": "2026-12-29",
+        "latest": 0.8428,
+        "prev": 0.8409,
+        "delta": 0.0018,
+        "delta_pct": 0.22,
         "source": "derived(HYG/IEF)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257,
+        "n_obs": 1258,
         "sparkline": [
-          [
-            "2026-11-13",
-            0.8514
-          ],
           [
             "2026-11-16",
             0.8472
@@ -1032,6 +1048,10 @@
           [
             "2026-12-28",
             0.8409
+          ],
+          [
+            "2026-12-29",
+            0.8428
           ]
         ]
       }
@@ -28030,6 +28050,10 @@
       [
         "2026-12-24",
         4.85
+      ],
+      [
+        "2026-12-28",
+        4.85
       ]
     ],
     "DGS10": [
@@ -55023,6 +55047,10 @@
       ],
       [
         "2026-12-24",
+        5.04
+      ],
+      [
+        "2026-12-28",
         5.04
       ]
     ],
@@ -82018,6 +82046,10 @@
       [
         "2026-12-24",
         5.43
+      ],
+      [
+        "2026-12-28",
+        5.44
       ]
     ],
     "T10Y2Y": [
@@ -160012,6 +160044,10 @@
       [
         "2026-12-24",
         2.87
+      ],
+      [
+        "2026-12-28",
+        2.87
       ]
     ],
     "T10YIE": [
@@ -192736,6 +192772,10 @@
       [
         "2026-12-24",
         4.22
+      ],
+      [
+        "2026-12-28",
+        4.22
       ]
     ],
     "IORB": [
@@ -200658,6 +200698,10 @@
       [
         "2026-12-29",
         4.15
+      ],
+      [
+        "2026-12-30",
+        4.15
       ]
     ],
     "SOFR_IORB": [
@@ -206055,6 +206099,10 @@
       ],
       [
         "2026-12-24",
+        0.07
+      ],
+      [
+        "2026-12-28",
         0.07
       ]
     ],
@@ -219642,6 +219690,10 @@
       [
         "2026-12-28",
         0.85
+      ],
+      [
+        "2026-12-29",
+        0.72
       ]
     ],
     "WTREGEN": [
@@ -232828,6 +232880,10 @@
       [
         "2026-12-24",
         3.53
+      ],
+      [
+        "2026-12-28",
+        3.52
       ]
     ],
     "BAMLC0A4CBBB": [
@@ -235978,6 +236034,10 @@
       [
         "2026-12-24",
         1.21
+      ],
+      [
+        "2026-12-28",
+        1.21
       ]
     ],
     "S5TH": [
@@ -236008,6 +236068,10 @@
       [
         "2026-12-28",
         58.25
+      ],
+      [
+        "2026-12-29",
+        58.44
       ]
     ],
     "S5FI": [
@@ -236038,6 +236102,10 @@
       [
         "2026-12-28",
         52.28
+      ],
+      [
+        "2026-12-29",
+        51.68
       ]
     ],
     "NDTH": [
@@ -236068,6 +236136,10 @@
       [
         "2026-12-28",
         56.43
+      ],
+      [
+        "2026-12-29",
+        57.42
       ]
     ],
     "NDFI": [
@@ -236098,6 +236170,10 @@
       [
         "2026-12-28",
         48.51
+      ],
+      [
+        "2026-12-29",
+        47.52
       ]
     ],
     "HIGN": [
@@ -236128,6 +236204,10 @@
       [
         "2026-12-28",
         32.0
+      ],
+      [
+        "2026-12-29",
+        18.0
       ]
     ],
     "LOWN": [
@@ -236158,6 +236238,10 @@
       [
         "2026-12-28",
         3.0
+      ],
+      [
+        "2026-12-29",
+        11.0
       ]
     ],
     "NET_HL": [
@@ -236188,6 +236272,10 @@
       [
         "2026-12-28",
         29.0
+      ],
+      [
+        "2026-12-29",
+        7.0
       ]
     ],
     "NET_HL_5D_MA": [
@@ -236218,6 +236306,10 @@
       [
         "2026-12-28",
         -9.4
+      ],
+      [
+        "2026-12-29",
+        2.0
       ]
     ],
     "RSP_SPY": [
@@ -241248,6 +241340,10 @@
       [
         "2026-12-28",
         0.2948
+      ],
+      [
+        "2026-12-29",
+        0.2952
       ]
     ],
     "QQQE_QQQ": [
@@ -246277,6 +246373,10 @@
       ],
       [
         "2026-12-28",
+        0.1704
+      ],
+      [
+        "2026-12-29",
         0.1704
       ]
     ],
@@ -251308,43 +251408,47 @@
       [
         "2026-12-28",
         0.8409
+      ],
+      [
+        "2026-12-29",
+        0.8428
       ]
     ]
   },
   "metadata": {
     "indicators": {
       "DGS2": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 4.85,
-        "prev": 4.86,
-        "delta": -0.01,
-        "delta_pct": -0.21,
+        "prev": 4.85,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 6748
+        "stale_bdays": 1,
+        "n_obs": 6749
       },
       "DGS10": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 5.04,
-        "prev": 5.03,
-        "delta": 0.01,
-        "delta_pct": 0.2,
+        "prev": 5.04,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 6748
+        "stale_bdays": 1,
+        "n_obs": 6749
       },
       "DGS30": {
-        "as_of_date": "2026-12-24",
-        "latest": 5.43,
-        "prev": 5.42,
+        "as_of_date": "2026-12-28",
+        "latest": 5.44,
+        "prev": 5.43,
         "delta": 0.01,
         "delta_pct": 0.18,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 6748
+        "stale_bdays": 1,
+        "n_obs": 6749
       },
       "T10Y2Y": {
         "as_of_date": "2026-12-28",
@@ -251354,7 +251458,7 @@
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 0,
+        "stale_bdays": 1,
         "n_obs": 6749
       },
       "T10Y3M": {
@@ -251365,19 +251469,19 @@
         "delta_pct": -6.9,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 0,
+        "stale_bdays": 1,
         "n_obs": 6749
       },
       "DFII10": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 2.87,
-        "prev": 2.86,
-        "delta": 0.01,
-        "delta_pct": 0.35,
+        "prev": 2.87,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 5999
+        "stale_bdays": 1,
+        "n_obs": 6000
       },
       "T10YIE": {
         "as_of_date": "2026-12-28",
@@ -251387,22 +251491,22 @@
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 0,
+        "stale_bdays": 1,
         "n_obs": 6000
       },
       "SOFR": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 4.22,
-        "prev": 4.19,
-        "delta": 0.03,
-        "delta_pct": 0.72,
+        "prev": 4.22,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 2180
+        "stale_bdays": 1,
+        "n_obs": 2181
       },
       "IORB": {
-        "as_of_date": "2026-12-29",
+        "as_of_date": "2026-12-30",
         "latest": 4.15,
         "prev": 4.15,
         "delta": 0.0,
@@ -251410,18 +251514,18 @@
         "source": "fred_api",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1980
+        "n_obs": 1981
       },
       "RRPONTSYD": {
-        "as_of_date": "2026-12-28",
-        "latest": 0.85,
+        "as_of_date": "2026-12-29",
+        "latest": 0.72,
         "prev": 0.85,
-        "delta": 0.0,
-        "delta_pct": 0.0,
+        "delta": -0.12,
+        "delta_pct": -14.71,
         "source": "fred_api",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 3396
+        "n_obs": 3397
       },
       "WTREGEN": {
         "as_of_date": "2026-12-23",
@@ -251431,7 +251535,7 @@
         "delta_pct": 5.97,
         "source": "fred_api",
         "is_stale": true,
-        "stale_bdays": 3,
+        "stale_bdays": 4,
         "n_obs": 1254
       },
       "WALCL": {
@@ -251442,240 +251546,240 @@
         "delta_pct": 0.12,
         "source": "fred_api",
         "is_stale": true,
-        "stale_bdays": 3,
+        "stale_bdays": 4,
         "n_obs": 1254
       },
       "BAMLH0A0HYM2": {
-        "as_of_date": "2026-12-24",
-        "latest": 3.53,
-        "prev": 3.55,
-        "delta": -0.02,
-        "delta_pct": -0.56,
+        "as_of_date": "2026-12-28",
+        "latest": 3.52,
+        "prev": 3.53,
+        "delta": -0.01,
+        "delta_pct": -0.28,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 787
+        "stale_bdays": 1,
+        "n_obs": 788
       },
       "BAMLC0A4CBBB": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 1.21,
         "prev": 1.21,
         "delta": 0.0,
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 787
+        "stale_bdays": 1,
+        "n_obs": 788
       },
       "S5TH": {
-        "as_of_date": "2026-12-28",
-        "latest": 58.25,
-        "prev": 52.68,
-        "delta": 5.57,
-        "delta_pct": 10.57,
+        "as_of_date": "2026-12-29",
+        "latest": 58.44,
+        "prev": 58.25,
+        "delta": 0.19,
+        "delta_pct": 0.33,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "S5FI": {
-        "as_of_date": "2026-12-28",
-        "latest": 52.28,
-        "prev": 40.15,
-        "delta": 12.13,
-        "delta_pct": 30.21,
+        "as_of_date": "2026-12-29",
+        "latest": 51.68,
+        "prev": 52.28,
+        "delta": -0.6,
+        "delta_pct": -1.15,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "NDTH": {
-        "as_of_date": "2026-12-28",
-        "latest": 56.43,
-        "prev": 55.44,
+        "as_of_date": "2026-12-29",
+        "latest": 57.42,
+        "prev": 56.43,
         "delta": 0.99,
-        "delta_pct": 1.79,
+        "delta_pct": 1.75,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "NDFI": {
-        "as_of_date": "2026-12-28",
-        "latest": 48.51,
-        "prev": 39.6,
-        "delta": 8.91,
-        "delta_pct": 22.5,
+        "as_of_date": "2026-12-29",
+        "latest": 47.52,
+        "prev": 48.51,
+        "delta": -0.99,
+        "delta_pct": -2.04,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "HIGN": {
-        "as_of_date": "2026-12-28",
-        "latest": 32.0,
-        "prev": 19.0,
-        "delta": 13.0,
-        "delta_pct": 68.42,
+        "as_of_date": "2026-12-29",
+        "latest": 18.0,
+        "prev": 32.0,
+        "delta": -14.0,
+        "delta_pct": -43.75,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "LOWN": {
-        "as_of_date": "2026-12-28",
-        "latest": 3.0,
-        "prev": 28.0,
-        "delta": -25.0,
-        "delta_pct": -89.29,
+        "as_of_date": "2026-12-29",
+        "latest": 11.0,
+        "prev": 3.0,
+        "delta": 8.0,
+        "delta_pct": 266.67,
         "source": "tv_sheets_webhook",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "RSP": {
-        "as_of_date": "2026-12-28",
-        "latest": 217.72,
-        "prev": 217.85,
-        "delta": -0.13,
-        "delta_pct": -0.06,
+        "as_of_date": "2026-12-29",
+        "latest": 217.38,
+        "prev": 217.72,
+        "delta": -0.34,
+        "delta_pct": -0.16,
         "source": "yfinance",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "SPY": {
-        "as_of_date": "2026-12-28",
-        "latest": 738.58,
-        "prev": 740.23,
-        "delta": -1.65,
-        "delta_pct": -0.22,
+        "as_of_date": "2026-12-29",
+        "latest": 736.27,
+        "prev": 738.58,
+        "delta": -2.31,
+        "delta_pct": -0.31,
         "source": "yfinance",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "QQQE": {
-        "as_of_date": "2026-12-28",
-        "latest": 115.64,
-        "prev": 115.87,
-        "delta": -0.23,
-        "delta_pct": -0.2,
+        "as_of_date": "2026-12-29",
+        "latest": 114.94,
+        "prev": 115.64,
+        "delta": -0.7,
+        "delta_pct": -0.61,
         "source": "yfinance",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "QQQ": {
-        "as_of_date": "2026-12-28",
-        "latest": 678.67,
-        "prev": 680.84,
-        "delta": -2.17,
-        "delta_pct": -0.32,
+        "as_of_date": "2026-12-29",
+        "latest": 674.72,
+        "prev": 678.67,
+        "delta": -3.95,
+        "delta_pct": -0.58,
         "source": "yfinance",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "HYG": {
-        "as_of_date": "2026-12-28",
-        "latest": 76.29,
-        "prev": 76.37,
-        "delta": -0.08,
-        "delta_pct": -0.1,
-        "source": "yfinance",
-        "is_stale": false,
-        "stale_bdays": 0,
-        "n_obs": 1257
-      },
-      "IEF": {
-        "as_of_date": "2026-12-28",
-        "latest": 90.72,
-        "prev": 90.73,
+        "as_of_date": "2026-12-29",
+        "latest": 76.28,
+        "prev": 76.29,
         "delta": -0.01,
         "delta_pct": -0.01,
         "source": "yfinance",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
+      },
+      "IEF": {
+        "as_of_date": "2026-12-29",
+        "latest": 90.51,
+        "prev": 90.72,
+        "delta": -0.21,
+        "delta_pct": -0.23,
+        "source": "yfinance",
+        "is_stale": false,
+        "stale_bdays": 0,
+        "n_obs": 1258
       },
       "NET_HL": {
-        "as_of_date": "2026-12-28",
-        "latest": 29.0,
-        "prev": -9.0,
-        "delta": 38.0,
-        "delta_pct": 422.22,
+        "as_of_date": "2026-12-29",
+        "latest": 7.0,
+        "prev": 29.0,
+        "delta": -22.0,
+        "delta_pct": -75.86,
         "source": "derived(HIGN-LOWN)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "NET_HL_5D_MA": {
-        "as_of_date": "2026-12-28",
-        "latest": -9.4,
-        "prev": -52.6,
-        "delta": 43.2,
-        "delta_pct": 82.13,
+        "as_of_date": "2026-12-29",
+        "latest": 2.0,
+        "prev": -9.4,
+        "delta": 11.4,
+        "delta_pct": 121.28,
         "source": "derived(NET_HL_5D_MA)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 7
+        "n_obs": 8
       },
       "RSP_SPY": {
-        "as_of_date": "2026-12-28",
-        "latest": 0.2948,
-        "prev": 0.2943,
+        "as_of_date": "2026-12-29",
+        "latest": 0.2952,
+        "prev": 0.2948,
         "delta": 0.0005,
         "delta_pct": 0.16,
         "source": "derived(RSP/SPY)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "QQQE_QQQ": {
-        "as_of_date": "2026-12-28",
+        "as_of_date": "2026-12-29",
         "latest": 0.1704,
-        "prev": 0.1702,
-        "delta": 0.0002,
-        "delta_pct": 0.12,
+        "prev": 0.1704,
+        "delta": -0.0,
+        "delta_pct": -0.02,
         "source": "derived(QQQE/QQQ)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "HYG_IEF": {
-        "as_of_date": "2026-12-28",
-        "latest": 0.8409,
-        "prev": 0.8417,
-        "delta": -0.0008,
-        "delta_pct": -0.09,
+        "as_of_date": "2026-12-29",
+        "latest": 0.8428,
+        "prev": 0.8409,
+        "delta": 0.0018,
+        "delta_pct": 0.22,
         "source": "derived(HYG/IEF)",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1257
+        "n_obs": 1258
       },
       "SOFR_IORB": {
-        "as_of_date": "2026-12-24",
+        "as_of_date": "2026-12-28",
         "latest": 0.07,
-        "prev": 0.04,
-        "delta": 0.03,
-        "delta_pct": 75.0,
+        "prev": 0.07,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "derived(SOFR-IORB)",
         "is_stale": false,
-        "stale_bdays": 2,
-        "n_obs": 1349
+        "stale_bdays": 1,
+        "n_obs": 1350
       }
     },
     "row_counts": {
-      "fred": 57379,
-      "breadth": 42,
-      "proxies": 7542
+      "fred": 57388,
+      "breadth": 48,
+      "proxies": 7548
     },
     "hy_oas_percentiles": {
-      "pct_full": 91.6,
+      "pct_full": 91.4,
       "start_date": "2023-12-26",
-      "n_days": 787,
-      "pct_3y": 93.3,
+      "n_days": 788,
+      "pct_3y": 93.0,
       "n_days_3y": 756
     }
   },
@@ -251684,8 +251788,8 @@
     "summary": "관측 조건상 신용 스프레드 안정 및 브레스·유동성 특이 스트레스 미발생 — 정상 추세 추종 환경.",
     "signals": [
       "장단기 금리차 정상 (10Y-2Y: +0.19%p)",
-      "HY OAS 경계 구간 (3.53%, 3.5~5.5%)",
-      "S&P 500 중장기 브레스 중립 (S5TH 58.2%)",
+      "HY OAS 경계 구간 (3.52%, 3.5~5.5%)",
+      "S&P 500 중장기 브레스 중립 (S5TH 58.4%)",
       "단기자금 타이트닝 신호 (SOFR-IORB: +7.0bp)"
     ],
     "co_deterioration": {
@@ -251697,25 +251801,25 @@
           "id": "breadth_s5th_s5fi",
           "label": "시장 폭 약화 (S5TH < 45% 또는 S5FI < 35%)",
           "triggered": false,
-          "detail": "S5TH=58.25%, S5FI=52.28%"
+          "detail": "S5TH=58.44%, S5FI=51.68%"
         },
         {
           "id": "breadth_net_hl",
           "label": "신고가-신저가 악화 (HIGN - LOWN < 0 및 5일 평균 하회)",
           "triggered": false,
-          "detail": "Net H-L=+29 (5D MA=-9.4)"
+          "detail": "Net H-L=+7 (5D MA=+2.0)"
         },
         {
           "id": "credit_hy_oas",
           "label": "HY OAS 경계/확대 (≥ 4.5% 또는 최근 5일 +0.15%p 이상 확대)",
           "triggered": false,
-          "detail": "HY OAS=3.53% (5D Δ=-0.18%p), 3Y 백분위=93.3%"
+          "detail": "HY OAS=3.52% (5D Δ=-0.13%p), 3Y 백분위=93.0%"
         },
         {
           "id": "credit_hyg_ief",
           "label": "HYG/IEF 상대강도 하락 (최근 5거래일 약세)",
           "triggered": false,
-          "detail": "HYG/IEF 5D Δ=+0.0049"
+          "detail": "HYG/IEF 5D Δ=+0.0033"
         },
         {
           "id": "co_deterioration",
