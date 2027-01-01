@@ -830,6 +830,30 @@
     .fit-watch { color: #fbbf24; font-weight: 700; }
     .fit-fail { color: #94a3b8; }
 
+    .minervini-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: rgba(129, 140, 248, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .reason-explain-muted {
+      margin-top: 3px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-muted);
+      white-space: normal;
+    }
+
     .ticket-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1261,17 +1285,17 @@
           <div class="vcp-chip-group" id="vcp-stage-filters">
             <button type="button" class="vcp-chip active" data-stage="ALL">전체</button>
             <button type="button" class="vcp-chip" data-stage="ORDERABLE">주문·재검증 후보</button>
-            <button type="button" class="vcp-chip" data-stage="Actionable Orders">Actionable</button>
+            <button type="button" class="vcp-chip" data-stage="Actionable Orders">Actionable Orders</button>
             <button type="button" class="vcp-chip" data-stage="Revalidation">Revalidation</button>
             <button type="button" class="vcp-chip" data-stage="Watchlist">Watchlist</button>
-            <button type="button" class="vcp-chip" data-stage="Rejected / Constrained">Rejected</button>
+            <button type="button" class="vcp-chip" data-stage="Rejected / Constrained">Rejected / Constrained</button>
           </div>
 
           <div class="vcp-chip-group" id="vcp-track-filters">
             <button type="button" class="vcp-chip active" data-track="ALL">전 트랙</button>
-            <button type="button" class="vcp-chip" data-track="TRACK_1_STAGE2">T1: Stage 2</button>
-            <button type="button" class="vcp-chip" data-track="TRACK_2_BOTTOM_ESCAPE">T2: 바닥·3선수렴</button>
-            <button type="button" class="vcp-chip" data-track="TRACK_3_PAUSE_TIGHT_FLAG">T3: 2~3일 플래그</button>
+            <button type="button" class="vcp-chip" data-track="TRACK_1_STAGE2">트랙1 · Stage 2</button>
+            <button type="button" class="vcp-chip" data-track="TRACK_2_BOTTOM_ESCAPE">트랙2 · 바닥·3선 수렴</button>
+            <button type="button" class="vcp-chip" data-track="TRACK_3_PAUSE_TIGHT_FLAG">트랙3 · 2~3일 플래그</button>
           </div>
 
           <div class="vcp-chip-group">
@@ -1294,6 +1318,7 @@
                   <span class="vcp-symbol-code" id="vcp-chart-symbol">—</span>
                   <span class="vcp-symbol-name" id="vcp-chart-name">종목을 선택하세요</span>
                   <span class="stage-pill stage-watchlist" id="vcp-chart-stage">—</span>
+                  <span class="minervini-badge" id="vcp-chart-minervini" hidden></span>
                 </div>
                 <div class="panel-subtitle" id="vcp-chart-sub" style="margin-top: 4px;">
                   일봉 캔들 · 이동평균선 · VCP 피벗/최악진입/손절/2R·3R 라인 · 하단 거래량(30D 평균) &amp; Wilder RSI(14)
@@ -1347,7 +1372,7 @@
               <thead>
                 <tr>
                   <th scope="col">종목 (시장)</th>
-                  <th scope="col">트랙 / 부합도</th>
+                  <th scope="col">트랙 · 수축(T) · 부합도</th>
                   <th scope="col">4단계 분류</th>
                   <th scope="col">현재가</th>
                   <th scope="col">피벗 / 진입가</th>
@@ -1357,7 +1382,7 @@
                   <th scope="col">수량 / 규모($)</th>
                   <th scope="col">1R($) / Heat%</th>
                   <th scope="col">VDU / RSI / 순위</th>
-                  <th scope="col">제약·재검증 사유 / 촉매</th>
+                  <th scope="col">체크 · 제약 코드 / 촉매</th>
                 </tr>
               </thead>
               <tbody id="vcp-tbody"></tbody>
@@ -2135,10 +2160,61 @@
       };
 
       const TRACK_SHORT = {
-        TRACK_1_STAGE2: "T1 Stage2",
-        TRACK_2_BOTTOM_ESCAPE: "T2 바닥·3선",
-        TRACK_3_PAUSE_TIGHT_FLAG: "T3 2~3일플래그",
+        TRACK_1_STAGE2: "트랙1 · Stage 2",
+        TRACK_2_BOTTOM_ESCAPE: "트랙2 · 바닥·3선",
+        TRACK_3_PAUSE_TIGHT_FLAG: "트랙3 · 2~3일플래그",
       };
+
+      const REASON_CODE_DESCRIPTIONS = {
+        CHASE_EXCEEDED: "현재가가 최악 추격가(+2%)를 초과하여 추격 매수 금지",
+        STOP_TOO_WIDE: "최악 진입가 기준 손절폭이 8% 상한을 초과함",
+        LOW_RR_RESISTANCE: "상단 저항선까지 손익비가 최소 2R 기준에 미달함",
+        EVENT_RISK_HOLD: "7일 이내 실적·주요 이벤트 예정으로 진입 보류",
+        FX_RATE_MISSING: "USD/KRW 환율 누락으로 원화 종목 통합 계산 보류",
+        HEAT_LIMIT_EXCEEDED: "포트폴리오 총 리스크(Heat 6%) 한도 초과",
+        SECTOR_CAP_EXCEEDED: "동일 섹터 비중 30% 상한 초과",
+        POSITION_CAP_EXCEEDED: "단일 종목 비중 10% 상한 초과",
+        RISK_BUDGET_INSUFFICIENT: "1R 리스크 예산 대비 주문 가능 수량이 0주",
+        INVALID_STOP_LEVEL: "손절가가 진입가 이상이거나 유효하지 않은 가격",
+        VCP_NOT_FORMED: "3트랙 VCP 수축·이평·거래량 패턴 조건 미달",
+        BELOW_PIVOT_WATCH: "현재가가 피벗 아래에 있어 베이스 형성 대기 중",
+        BELOW_PIVOT_FORMING: "현재가가 피벗 아래에서 베이스 수축 진행 중",
+        VDU_DEVELOPING: "거래량 건조(VDU ≤ 0.78x)가 아직 완성되지 않음",
+        TREND_BROKEN: "50일·20일 이동평균선 아래로 추세 이탈",
+        OVEREXTENDED_50DMA: "50일선 대비 이격이 과열(+24% 이상) 상태",
+        CROWDED_OVEREXTENDED_50DMA: "50일선 대비 단기 과열 이격 경고",
+        MOMENTUM_CRASH_VOL_SPIKE: "최근 변동성 급등으로 모멘텀 급락 위험 감지",
+        DATA_MISSING: "일봉 OHLCV 가격 데이터 누락",
+        INSUFFICIENT_HISTORY: "모멘텀·패턴 판별에 필요한 일봉 기간 부족",
+        ILLIQUID_TICKER: "평균 거래대금이 최소 유동성 기준 미달",
+        NEGATIVE_TSMOM: "시계열 모멘텀(TSMOM)이 음수 구간",
+        MOMENTUM_RANK_LOW: "워치리스트 횡단면 모멘텀 순위(상위 40%) 미달",
+        TRACK2_MOMENTUM_NOT_IMPROVING: "트랙2 단기(1M/3M) 모멘텀 개선 미확인",
+        TRACK2_RS_NOT_STABILIZED: "트랙2 벤치마크 대비 상대강도(RS) 안정화 미확인",
+        TRACK2_CATALYST_GRADE_LOW: "트랙2 턴어라운드 필수 촉매 등급(A/B) 미달",
+      };
+
+      function buildMinerviniBadgeHtml(item) {
+        const cnt = Number(item.minervini_contractions || 0);
+        if (cnt <= 0) return "";
+        const depths = Array.isArray(item.minervini_depths_pct) ? item.minervini_depths_pct : [];
+        const depthTxt = depths.length ? " (" + depths.map((d) => "-" + d + "%").join(" → ") + ")" : "";
+        const tip = "미네르비니 VCP 수축 " + cnt + "T" + depthTxt;
+        return '<span class="minervini-badge" title="' + escapeHtml(tip) + '">' + cnt + "T</span>";
+      }
+
+      function buildReasonExplainHtml(codes, compact) {
+        if (!Array.isArray(codes) || !codes.length) return "";
+        if (compact) {
+          const lines = codes.map((code) => REASON_CODE_DESCRIPTIONS[code] || code);
+          return '<div class="reason-explain-muted">' + escapeHtml(lines.join(" · ")) + "</div>";
+        }
+        const rows = codes.map((code) => {
+          const desc = REASON_CODE_DESCRIPTIONS[code] || "추가 정량 제약 조건 확인 필요";
+          return "<div>" + escapeHtml(code) + ": " + escapeHtml(desc) + "</div>";
+        });
+        return '<div class="reason-explain-muted">' + rows.join("") + "</div>";
+      }
 
       function fmtLocalPrice(val, currency) {
         if (val === null || val === undefined || Number.isNaN(Number(val))) return "N/A";
@@ -2498,16 +2574,21 @@
           tr.setAttribute("data-ticker", t.ticker);
           if (t.ticker === VCP_STATE.selectedTicker) tr.classList.add("selected-row");
 
-          const reasonOrCat =
-            t.classification === "Rejected / Constrained"
-              ? (t.reason_codes || []).join(", ")
-              : (t.revalidation_notes && t.revalidation_notes.length
-                  ? t.revalidation_notes[0]
-                  : "[" + t.catalyst_grade + "] " + (t.catalyst_summary || ""));
+          const hasCodes = Array.isArray(t.reason_codes) && t.reason_codes.length > 0;
+          const reasonCellHtml = hasCodes
+            ? '<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">' +
+              escapeHtml(t.reason_codes.join(", ")) +
+              "</div>" +
+              buildReasonExplainHtml(t.reason_codes, true)
+            : (t.revalidation_notes && t.revalidation_notes.length
+                ? '<div style="color:var(--text-secondary);white-space:normal;">' + escapeHtml(t.revalidation_notes[0]) + "</div>"
+                : '<div style="color:var(--text-secondary);white-space:normal;">' + escapeHtml("[" + t.catalyst_grade + "] " + (t.catalyst_summary || "")) + "</div>");
+
+          const minerviniBadge = buildMinerviniBadgeHtml(t);
 
           tr.innerHTML =
             '<th scope="row"><strong>' + escapeHtml(t.ticker) + '</strong> <span style="color:var(--text-muted);font-size:11px;">' + escapeHtml(t.market + "/" + t.currency) + "</span><br/><span style=\"font-family:var(--font-sans);font-size:11px;color:var(--text-secondary);font-weight:400;\">" + escapeHtml(t.name) + "</span></th>" +
-            "<td>" + escapeHtml(TRACK_SHORT[t.track] || t.track) + ' · <span class="' + fitClass(t.fit_grade) + '">' + escapeHtml(t.fit_grade) + "</span></td>" +
+            "<td>" + escapeHtml(TRACK_SHORT[t.track] || t.track) + (minerviniBadge ? " " + minerviniBadge : "") + ' · <span class="' + fitClass(t.fit_grade) + '">' + escapeHtml(t.fit_grade) + "</span></td>" +
             '<td><span class="stage-pill ' + stageClass(t.classification) + '">' + escapeHtml(t.classification) + "</span></td>" +
             "<td>" + escapeHtml(fmtLocalPrice(t.current_price_local, t.currency)) + "</td>" +
             "<td>" + escapeHtml(fmtLocalPrice(t.pivot_local, t.currency)) + "<br/><span style=\"color:var(--accent-blue);font-size:11px;\">" + escapeHtml(fmtLocalPrice(t.signal_entry_local, t.currency)) + "</span></td>" +
@@ -2517,7 +2598,7 @@
             "<td>" + (sim.qty > 0 ? sim.qty.toLocaleString("en-US") + "주" : "—") + "<br/><span style=\"color:var(--text-secondary);font-size:11px;\">" + (sim.qty > 0 ? escapeHtml(fmtUsd(sim.posUsd)) : "—") + "</span></td>" +
             "<td>" + (sim.qty > 0 ? escapeHtml(fmtUsd(sim.riskUsd)) : "—") + "<br/><span style=\"color:var(--accent-emerald);font-size:11px;\">" + (sim.qty > 0 ? sim.heatPct.toFixed(2) + "%" : "—") + "</span></td>" +
             "<td>VDU " + (t.vdu_ratio !== null && t.vdu_ratio !== undefined ? t.vdu_ratio + "x" : "—") + " · RSI " + (t.rsi_14 ?? "—") + "<br/><span style=\"color:var(--text-secondary);font-size:11px;\">Rank " + (t.momentum_rank_pct !== null && t.momentum_rank_pct !== undefined ? t.momentum_rank_pct + "%" : "—") + "</span></td>" +
-            '<td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;" title="' + escapeHtml(reasonOrCat) + '">' + escapeHtml(reasonOrCat) + "</td>";
+            '<td style="max-width:290px;">' + reasonCellHtml + "</td>";
 
           tr.addEventListener("click", () => selectVcpTicker(t.ticker, true));
           tbody.appendChild(tr);
@@ -2540,6 +2621,16 @@
         const stgEl = document.getElementById("vcp-chart-stage");
         stgEl.textContent = item.classification + " · " + (TRACK_SHORT[item.track] || item.track) + " (" + item.fit_grade + ")";
         stgEl.className = "stage-pill " + stageClass(item.classification);
+        const minEl = document.getElementById("vcp-chart-minervini");
+        const mCnt = Number(item.minervini_contractions || 0);
+        const mDepths = Array.isArray(item.minervini_depths_pct) ? item.minervini_depths_pct : [];
+        if (mCnt > 0) {
+          minEl.hidden = false;
+          minEl.textContent = "수축 " + mCnt + "T";
+          minEl.title = "미네르비니 VCP 수축 " + mCnt + "T" + (mDepths.length ? " (" + mDepths.map((d) => "-" + d + "%").join(" → ") + ")" : "");
+        } else {
+          minEl.hidden = true;
+        }
         document.getElementById("vcp-chart-sub").textContent = item.summary_note || "";
 
         const links = item.links || {};
@@ -2562,31 +2653,40 @@
         // Render Right-side Order Ticket
         document.getElementById("vcp-ticket-title").textContent = item.ticker + " 수동 주문 설계표";
         document.getElementById("vcp-ticket-track").textContent =
-          item.casebook_type + " · 기준일 " + (item.as_of_date || "—");
+          (TRACK_SHORT[item.track] || item.casebook_type) + (mCnt > 0 ? " · 미네르비니 " + mCnt + "T" : "") + " · 기준일 " + (item.as_of_date || "—");
 
         const gridEl = document.getElementById("vcp-ticket-grid");
         gridEl.innerHTML =
-          '<div class="ticket-cell"><div class="t-label">현재가 / 피벗(' + escapeHtml(item.pivot_source || "auto") + ')</div><div class="t-val">' + escapeHtml(fmtLocalPrice(item.current_price_local, c)) + ' <span style="color:var(--accent-blue);font-size:12px;">/ ' + escapeHtml(fmtLocalPrice(item.pivot_local, c)) + "</span></div></div>" +
-          '<div class="ticket-cell"><div class="t-label">진입가(Signal) / 최악(Worst)</div><div class="t-val" style="color:var(--accent-blue);">' + escapeHtml(fmtLocalPrice(item.signal_entry_local, c)) + ' <span style="color:var(--accent-amber);font-size:12px;">/ ' + escapeHtml(fmtLocalPrice(item.worst_entry_local, c)) + "</span></div></div>" +
-          '<div class="ticket-cell"><div class="t-label">손절가(Stop) / 최악손절폭</div><div class="t-val" style="color:var(--accent-rose);">' + escapeHtml(fmtLocalPrice(item.stop_price_local, c)) + " (" + (item.risk_pct_worst !== null && item.risk_pct_worst !== undefined ? Number(item.risk_pct_worst).toFixed(2) + "%" : "—") + ")</div></div>" +
+          '<div class="ticket-cell"><div class="t-label">현재가 / 피벗가(' + escapeHtml(item.pivot_source || "auto") + ')</div><div class="t-val">' + escapeHtml(fmtLocalPrice(item.current_price_local, c)) + ' <span style="color:var(--accent-blue);font-size:12px;">/ ' + escapeHtml(fmtLocalPrice(item.pivot_local, c)) + "</span></div></div>" +
+          '<div class="ticket-cell"><div class="t-label">진입가(+0.1%) / 최악추격(+2%)</div><div class="t-val" style="color:var(--accent-blue);">' + escapeHtml(fmtLocalPrice(item.signal_entry_local, c)) + ' <span style="color:var(--accent-amber);font-size:12px;">/ ' + escapeHtml(fmtLocalPrice(item.worst_entry_local, c)) + "</span></div></div>" +
+          '<div class="ticket-cell"><div class="t-label">손절가(-1%) / 최악 손절폭</div><div class="t-val" style="color:var(--accent-rose);">' + escapeHtml(fmtLocalPrice(item.stop_price_local, c)) + " (" + (item.risk_pct_worst !== null && item.risk_pct_worst !== undefined ? Number(item.risk_pct_worst).toFixed(2) + "%" : "—") + ")</div></div>" +
           '<div class="ticket-cell"><div class="t-label">2R / 3R 목표가</div><div class="t-val" style="color:var(--accent-emerald);">' + escapeHtml(fmtLocalPrice(item.target_2r_local, c)) + ' <span style="color:var(--accent-purple);font-size:12px;">/ ' + escapeHtml(fmtLocalPrice(item.target_3r_local, c)) + "</span></div></div>" +
-          '<div class="ticket-cell"><div class="t-label">주문 수량 / 포지션 규모($)</div><div class="t-val">' + (sim.qty > 0 ? sim.qty.toLocaleString("en-US") + "주" : "0주") + ' <span style="color:var(--text-secondary);font-size:12px;">(' + escapeHtml(fmtUsd(sim.posUsd)) + ")</span></div></div>" +
+          '<div class="ticket-cell"><div class="t-label">권장 수량 / 포지션 규모($)</div><div class="t-val">' + (sim.qty > 0 ? sim.qty.toLocaleString("en-US") + "주" : "0주") + ' <span style="color:var(--text-secondary);font-size:12px;">(' + escapeHtml(fmtUsd(sim.posUsd)) + ")</span></div></div>" +
           '<div class="ticket-cell"><div class="t-label">1R 리스크($) / Heat 기여</div><div class="t-val">' + escapeHtml(fmtUsd(sim.riskUsd)) + ' <span style="color:var(--accent-emerald);font-size:12px;">(' + sim.heatPct.toFixed(2) + "%)</span></div></div>";
 
         const depths = item.contraction_depths_pct || {};
         const depthStr = Object.keys(depths).map((w) => w + "D:" + depths[w] + "%").join(" → ") || "N/A";
+        const minerviniLine = mCnt > 0
+          ? "<div><strong>미네르비니 수축 횟수:</strong> " + buildMinerviniBadgeHtml(item) + (mDepths.length ? " (" + escapeHtml(mDepths.map((d) => "-" + d + "%").join(" → ")) + ")" : "") + "</div>"
+          : "";
         const tsmom = item.tsmom_pct || {};
         const tsmomStr = Object.keys(tsmom).map((k) => k + "D:" + (tsmom[k] !== null ? (tsmom[k] > 0 ? "+" : "") + tsmom[k] + "%" : "N/A")).join(", ");
 
         let statusLine = "";
         if (item.reason_codes && item.reason_codes.length) {
-          statusLine = '<div><strong>제약/탈락 사유 코드:</strong> <span style="color:var(--accent-rose);font-family:var(--font-mono);">' + escapeHtml(item.reason_codes.join(", ")) + "</span></div>";
+          statusLine =
+            '<div><strong>체크/제약 코드:</strong> <span style="color:var(--accent-rose);font-family:var(--font-mono);">' +
+            escapeHtml(item.reason_codes.join(", ")) +
+            "</span>" +
+            buildReasonExplainHtml(item.reason_codes, false) +
+            "</div>";
         } else if (item.revalidation_notes && item.revalidation_notes.length) {
           statusLine = '<div><strong>재검증 체크포인트:</strong> <span style="color:var(--accent-amber);">' + escapeHtml(item.revalidation_notes.join("; ")) + "</span></div>";
         }
 
         document.getElementById("vcp-ticket-meta").innerHTML =
           statusLine +
+          minerviniLine +
           "<div><strong>수축 깊이 &amp; VDU:</strong> " + escapeHtml(depthStr) + " | HL=" + escapeHtml(String(item.higher_lows)) + " | VDU=" + escapeHtml(String(item.vdu_ratio ?? "N/A")) + "x</div>" +
           "<div><strong>모멘텀 &amp; RSI(14):</strong> Rank " + escapeHtml(String(item.momentum_rank_pct ?? "N/A")) + "%ile (" + escapeHtml(tsmomStr) + ") | RSI " + escapeHtml(String(item.rsi_14 ?? "N/A")) + "</div>" +
           "<div><strong>촉매 (" + escapeHtml(item.catalyst_grade) + "등급):</strong> " + escapeHtml(item.catalyst_summary || "—") + (item.next_event_date ? " (이벤트: " + escapeHtml(item.next_event_date) + " " + escapeHtml(item.event_type || "") + ")" : "") + "</div>" +
