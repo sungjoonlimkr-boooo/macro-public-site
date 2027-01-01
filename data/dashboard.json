@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
   "has_data": true,
-  "generated_at_utc": "2026-12-31T21:29:41Z",
-  "generated_at_kst": "2027-01-01 06:29:41 KST",
+  "generated_at_utc": "2027-01-01T03:22:02Z",
+  "generated_at_kst": "2027-01-01 12:22:02 KST",
   "alerts": {
     "breadth_error": null,
     "breadth_stale_days": 0,
     "breadth_is_stale": false,
-    "date_mismatch": true,
-    "date_mismatch_detail": "FRED(채권/신용): 2026-12-30 / Breadth(시트): 2026-12-31 / Proxy(ETF): 2026-12-31",
+    "date_mismatch": false,
+    "date_mismatch_detail": null,
     "fred_error": null,
     "proxies_error": null,
     "notes": []
@@ -149,20 +149,16 @@
         ]
       },
       "secondary": {
-        "as_of_date": "2026-12-30",
+        "as_of_date": "2026-12-31",
         "latest": 0.23,
-        "prev": 0.22,
-        "delta": 0.01,
-        "delta_pct": 4.55,
+        "prev": 0.23,
+        "delta": 0.0,
+        "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6751,
+        "stale_bdays": 0,
+        "n_obs": 6752,
         "sparkline": [
-          [
-            "2026-11-17",
-            0.3
-          ],
           [
             "2026-11-18",
             0.27
@@ -277,6 +273,10 @@
           ],
           [
             "2026-12-30",
+            0.23
+          ],
+          [
+            "2026-12-31",
             0.23
           ]
         ]
@@ -834,7 +834,7 @@
         "latest": 0.2949,
         "prev": 0.2952,
         "delta": -0.0003,
-        "delta_pct": -0.1,
+        "delta_pct": -0.11,
         "source": "derived(RSP/SPY)",
         "is_stale": false,
         "stale_bdays": 0,
@@ -109120,6 +109120,10 @@
       [
         "2026-12-30",
         0.23
+      ],
+      [
+        "2026-12-31",
+        0.23
       ]
     ],
     "T10Y3M": [
@@ -136126,6 +136130,10 @@
       [
         "2026-12-30",
         0.6
+      ],
+      [
+        "2026-12-31",
+        0.75
       ]
     ],
     "DFII10": [
@@ -184146,6 +184154,10 @@
       [
         "2026-12-30",
         2.16
+      ],
+      [
+        "2026-12-31",
+        2.2
       ]
     ],
     "SOFR": [
@@ -200809,6 +200821,22 @@
       ],
       [
         "2026-12-31",
+        4.15
+      ],
+      [
+        "2027-01-01",
+        4.15
+      ],
+      [
+        "2027-01-02",
+        4.15
+      ],
+      [
+        "2027-01-03",
+        4.15
+      ],
+      [
+        "2027-01-04",
         4.15
       ]
     ],
@@ -224836,6 +224864,10 @@
       [
         "2026-12-23",
         900374.0
+      ],
+      [
+        "2026-12-30",
+        899430.0
       ]
     ],
     "WALCL": [
@@ -229854,6 +229886,10 @@
       [
         "2026-12-23",
         6758063.0
+      ],
+      [
+        "2026-12-30",
+        6750637.0
       ]
     ],
     "BAMLH0A0HYM2": [
@@ -251679,26 +251715,26 @@
         "n_obs": 6751
       },
       "T10Y2Y": {
-        "as_of_date": "2026-12-30",
+        "as_of_date": "2026-12-31",
         "latest": 0.23,
-        "prev": 0.22,
-        "delta": 0.01,
-        "delta_pct": 4.55,
-        "source": "fred_api",
-        "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6751
-      },
-      "T10Y3M": {
-        "as_of_date": "2026-12-30",
-        "latest": 0.6,
-        "prev": 0.6,
+        "prev": 0.23,
         "delta": 0.0,
         "delta_pct": 0.0,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6751
+        "stale_bdays": 0,
+        "n_obs": 6752
+      },
+      "T10Y3M": {
+        "as_of_date": "2026-12-31",
+        "latest": 0.75,
+        "prev": 0.6,
+        "delta": 0.15,
+        "delta_pct": 25.0,
+        "source": "fred_api",
+        "is_stale": false,
+        "stale_bdays": 0,
+        "n_obs": 6752
       },
       "DFII10": {
         "as_of_date": "2026-12-30",
@@ -251712,15 +251748,15 @@
         "n_obs": 6002
       },
       "T10YIE": {
-        "as_of_date": "2026-12-30",
-        "latest": 2.16,
-        "prev": 2.18,
-        "delta": -0.02,
-        "delta_pct": -0.92,
+        "as_of_date": "2026-12-31",
+        "latest": 2.2,
+        "prev": 2.16,
+        "delta": 0.04,
+        "delta_pct": 1.85,
         "source": "fred_api",
         "is_stale": false,
-        "stale_bdays": 1,
-        "n_obs": 6002
+        "stale_bdays": 0,
+        "n_obs": 6003
       },
       "SOFR": {
         "as_of_date": "2026-12-30",
@@ -251734,7 +251770,7 @@
         "n_obs": 2183
       },
       "IORB": {
-        "as_of_date": "2026-12-31",
+        "as_of_date": "2027-01-04",
         "latest": 4.15,
         "prev": 4.15,
         "delta": 0.0,
@@ -251742,7 +251778,7 @@
         "source": "fred_api",
         "is_stale": false,
         "stale_bdays": 0,
-        "n_obs": 1982
+        "n_obs": 1986
       },
       "RRPONTSYD": {
         "as_of_date": "2026-12-31",
@@ -251756,26 +251792,26 @@
         "n_obs": 3399
       },
       "WTREGEN": {
-        "as_of_date": "2026-12-23",
-        "latest": 900374.0,
-        "prev": 849676.0,
-        "delta": 50698.0,
-        "delta_pct": 5.97,
+        "as_of_date": "2026-12-30",
+        "latest": 899430.0,
+        "prev": 900374.0,
+        "delta": -944.0,
+        "delta_pct": -0.1,
         "source": "fred_api",
-        "is_stale": true,
-        "stale_bdays": 6,
-        "n_obs": 1254
+        "is_stale": false,
+        "stale_bdays": 1,
+        "n_obs": 1255
       },
       "WALCL": {
-        "as_of_date": "2026-12-23",
-        "latest": 6758063.0,
-        "prev": 6749679.0,
-        "delta": 8384.0,
-        "delta_pct": 0.12,
+        "as_of_date": "2026-12-30",
+        "latest": 6750637.0,
+        "prev": 6758063.0,
+        "delta": -7426.0,
+        "delta_pct": -0.11,
         "source": "fred_api",
-        "is_stale": true,
-        "stale_bdays": 6,
-        "n_obs": 1254
+        "is_stale": false,
+        "stale_bdays": 1,
+        "n_obs": 1255
       },
       "BAMLH0A0HYM2": {
         "as_of_date": "2026-12-30",
@@ -251878,9 +251914,9 @@
       },
       "SPY": {
         "as_of_date": "2026-12-31",
-        "latest": 723.38,
+        "latest": 723.41,
         "prev": 729.61,
-        "delta": -6.23,
+        "delta": -6.2,
         "delta_pct": -0.85,
         "source": "yfinance",
         "is_stale": false,
@@ -251958,7 +251994,7 @@
         "latest": 0.2949,
         "prev": 0.2952,
         "delta": -0.0003,
-        "delta_pct": -0.1,
+        "delta_pct": -0.11,
         "source": "derived(RSP/SPY)",
         "is_stale": false,
         "stale_bdays": 0,
@@ -251999,7 +252035,7 @@
       }
     },
     "row_counts": {
-      "fred": 57411,
+      "fred": 57420,
       "breadth": 60,
       "proxies": 7560
     },
